@@ -45,7 +45,7 @@ Run on the live site with the super admin account (one account playing buyer, ad
 | # | Type / severity | What | State |
 |---|---|---|---|
 | 12 | Bug · Major | An administrator saw "Confirm payment received" on their own order in **My orders**. | **Fixed and deployed**: each screen shows only its role's buttons (2 new automated tests; not re-checked by hand in production with an order waiting for confirmation) |
-| 13 | Bug · Minor | New listing started with price 0, and 0 was accepted by the form. | **Fixed and deployed** in the form. Database rule written (`supabase/v9.sql`), **not yet applied** |
+| 13 | Bug · Minor | New listing started with price 0, and 0 was accepted by the form. | **Fixed and deployed** in the form. Database rule (`supabase/v9.sql`) **applied in production** 30 Nov (SQL editor: success) |
 | 14 | Missing Requirement · Minor | No page explaining the roles. | **Added**: `/project.html?doc=roles` |
 
 Still open from #12: the database still lets an administrator confirm the payment of an order they placed themselves (from the back office).
