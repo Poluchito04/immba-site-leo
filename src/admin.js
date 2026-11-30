@@ -80,7 +80,7 @@ function renderAuth(mode = 'login') {
   app.innerHTML = `${flashHtml()}<form class="box auth" id="f"><h3 style="margin-top:0">${titles[mode]}</h3>
     <label>Email</label><input type="email" name="email" required autocomplete="email">
     ${mode !== 'reset' ? pwField({ name: 'password', label: 'Password', autocomplete: mode === 'login' ? 'current-password' : 'new-password' }) : ''}
-    ${mode === 'register' ? pwField({ name: 'password2', label: 'Confirm password', autocomplete: 'new-password' }) + matchHint + '<p style="font-size:12px;color:var(--mut);margin:8px 0 0">At least 6 characters.</p>' : ''}
+    ${mode === 'register' ? pwField({ name: 'password2', label: 'Confirm password', autocomplete: 'new-password' }) + matchHint + '<p style="font-size:12px;color:var(--mut);margin:8px 0 0">At least 8 characters.</p>' : ''}
     <p><button class="btn" type="submit" style="width:100%">${titles[mode]}</button></p>
     <p style="font-size:14px;text-align:center">
       ${mode === 'login' ? '<a href="#" data-m="register">Create account</a> · <a href="#" data-m="reset">Forgot password?</a>' : '<a href="#" data-m="login">← Back to log in</a>'}</p></form>`

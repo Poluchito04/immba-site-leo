@@ -147,11 +147,11 @@ export async function loadSelling(pane, ctx) {
 
   function paintForm() {
     if (!editing) { form.innerHTML = ''; return }
-    const l = editing === 'new' ? { title: '', category: 'books', price: 0, quantity: 1, description: '', seller_name: email.split('@')[0] } : editing
+    const l = editing === 'new' ? { title: '', category: 'books', price: '', quantity: 1, description: '', seller_name: email.split('@')[0] } : editing
     form.innerHTML = `<form class="box" id="lf" style="margin-top:14px"><h3 style="margin-top:0">${editing === 'new' ? t('New listing', '新增商品') : t('Edit listing', '編輯商品')}</h3>
       <div class="row2"><div><label>${t('Product name', '商品名稱')} *</label><input name="title" required minlength="3" maxlength="120" value="${esc(l.title)}"></div>
       <div><label>${t('Category', '類別')}</label><select name="category">${CATS.map(([k, en, zh]) => `<option value="${k}" ${l.category === k ? 'selected' : ''}>${t(en, zh)}</option>`).join('')}</select></div>
-      <div><label>${t('Price (NT$)', '價格 (NT$)')} *</label><input type="number" name="price" min="0" max="100000" step="1" required value="${l.price}"></div>
+      <div><label>${t('Price (NT$)', '價格 (NT$)')} *</label><input type="number" name="price" min="1" max="100000" step="1" required value="${l.price}"></div>
       <div><label>${t('Quantity in stock', '庫存數量')} *</label><input type="number" name="quantity" min="${l.purchased || 0}" max="9999" step="1" required value="${l.quantity}"></div>
       <div><label>${t('Seller name shown to buyers', '顯示給買家的賣家名稱')} *</label><input name="seller_name" required minlength="2" maxlength="80" value="${esc(l.seller_name)}"></div>
       <div><label>${t('Product image (JPG/PNG/WebP, max 2 MB)', '商品圖片（JPG/PNG/WebP，最大 2 MB）')}</label><input type="file" name="image" accept="image/jpeg,image/png,image/webp"></div></div>

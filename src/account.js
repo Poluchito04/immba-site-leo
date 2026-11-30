@@ -17,7 +17,7 @@ function authForm() {
   app.innerHTML = `<form class="box auth" id="f"><h3 style="margin-top:0">${titles[mode]}</h3>
     <label>Email</label><input type="email" name="email" required autocomplete="email">
     ${mode === 'reset' ? `<p style="font-size:14px;color:var(--mut)">${t('Enter your email and we will send you a link to choose a new password.', '輸入電子郵件，我們會寄給您設定新密碼的連結。')}</p>` : pwField({ name: 'password', label: t('Password', '密碼'), autocomplete: mode === 'login' ? 'current-password' : 'new-password' })}
-    ${mode === 'register' ? `${pwField({ name: 'password2', label: t('Confirm password', '確認密碼'), autocomplete: 'new-password' })}${matchHint}<p style="font-size:12px;color:var(--mut);margin:8px 0 0">${t('At least 6 characters.', '至少 6 個字元。')}</p>` : ''}
+    ${mode === 'register' ? `${pwField({ name: 'password2', label: t('Confirm password', '確認密碼'), autocomplete: 'new-password' })}${matchHint}<p style="font-size:12px;color:var(--mut);margin:8px 0 0">${t('At least 8 characters.', '至少 8 個字元。')}</p>` : ''}
     <p><button class="btn" type="submit" style="width:100%">${titles[mode]}</button></p>
     <p style="font-size:14px;text-align:center">${mode === 'login' ? `<a href="#" data-m="register">${t('Create an account', '建立帳號')}</a> · <a href="#" data-m="reset">${t('Forgot password?', '忘記密碼？')}</a>` : `<a href="#" data-m="login">${mode === 'reset' ? t('← Back to sign in', '← 返回登入') : t('Already registered? Sign in', '已有帳號？登入')}</a>`}</p>
     <p style="font-size:12px;color:var(--mut);text-align:center">${t('Member accounts let you follow your inquiries. Administrators use the', '會員帳號可追蹤您的諮詢。管理員請使用')} <a href="/admin.html">${t('back office', '後台')}</a>.</p></form>`
@@ -54,7 +54,7 @@ function authForm() {
 function newPassword() {
   app.innerHTML = `<form class="box auth" id="f"><h3 style="margin-top:0">${t('Choose a new password', '設定新密碼')}</h3>
     ${pwField({ name: 'password', label: t('New password', '新密碼'), autocomplete: 'new-password' })}${pwField({ name: 'password2', label: t('Confirm password', '確認密碼'), autocomplete: 'new-password' })}${matchHint}
-    <p style="font-size:12px;color:var(--mut);margin:8px 0 0">${t('At least 6 characters.', '至少 6 個字元。')}</p>
+    <p style="font-size:12px;color:var(--mut);margin:8px 0 0">${t('At least 8 characters.', '至少 8 個字元。')}</p>
     <p><button class="btn" type="submit" style="width:100%">${t('Save password', '儲存密碼')}</button></p></form>`
   const pw = bindPasswords(app, (k) => ({ show: t('Show password', '顯示密碼'), hide: t('Hide password', '隱藏密碼'), match: t('Passwords match', '密碼相符'), mismatch: t('Passwords do not match', '兩次輸入的密碼不一致') }[k]))
   document.getElementById('f').onsubmit = async (e) => {

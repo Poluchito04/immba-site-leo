@@ -2,9 +2,12 @@
 const EYE = '<svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
 const EYE_OFF = '<svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.600 5.100A10 10 0 0 1 12 5c6.400 0 10 7 10 7a17 17 0 0 1-3.200 4.200M6.600 6.600C3.800 8.400 2 12 2 12s3.600 7 10 7a10 10 0 0 0 4.400-1M9.900 9.900a3 3 0 0 0 4.200 4.200"/></svg>'
 
+/** New passwords need 8 characters; sign-in keeps 6 so existing accounts still work. */
+export const NEW_PASSWORD_MIN = 8
+
 /** label + input + eye button. `label` is already translated by the caller. */
 export function pwField({ name, label, autocomplete, hint = '' }) {
-  return `<label for="pw-${name}">${label}</label><div class="pw"><input type="password" id="pw-${name}" name="${name}" required minlength="6" autocomplete="${autocomplete}" autocapitalize="none" spellcheck="false">
+  return `<label for="pw-${name}">${label}</label><div class="pw"><input type="password" id="pw-${name}" name="${name}" required minlength="${autocomplete === 'new-password' ? NEW_PASSWORD_MIN : 6}" autocomplete="${autocomplete}" autocapitalize="none" spellcheck="false">
     <button type="button" class="pweye" data-pw="pw-${name}" aria-pressed="false">${EYE}${EYE_OFF}</button></div>${hint}`
 }
 
