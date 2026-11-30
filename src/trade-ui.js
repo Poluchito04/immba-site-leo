@@ -1,7 +1,7 @@
 // Shared markup for the marketplace: status pill, progress stepper, order card. One order, three views (buyer / seller / admin).
 import { esc } from './util.js'
 import { t } from './i18n.js'
-import { FLOW, STATUS, STEPS, SHIPPING, actionsFor, progress, stalled, money } from './trade.js'
+import { FLOW, STATUS, STEPS, SHIPPING, actionsFor, whoFor, progress, stalled, money } from './trade.js'
 
 export const statusName = (s) => t(...(STATUS[s] || [s, s]))
 const PILL = { waiting_payment: 'pending', payment_submitted: 'pending', payment_confirmed: '', ready_to_ship: '', shipped: '', completed: 'done', cancelled: 'rejected' }
@@ -27,7 +27,7 @@ export const breakdown = (o) => `<dl class="obreak"><div><dt>${t('Subtotal', '�
  *  who = { uid, admin, superAdmin, storeId }; settings = app_settings row (payment instructions) */
 export function orderCard(o, items, { who, side, settings }) {
   const lines = (items || []).filter((i) => i.order_id === o.id)
-  const acts = actionsFor(o, who)
+  const acts = actionsFor(o, whoFor(who, side))
   const stall = side === 'admin' ? stalled(o) : null
   const person = side === 'buyer'
     ? `${t('Seller', '賣家')}: <b>${esc(o.seller_name)}</b>`

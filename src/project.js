@@ -21,7 +21,7 @@ function render() {
     : t('Product requirements, user stories, design decisions and verification for the imMBA website (course project).', 'imMBA 網站（課程專案）的產品需求、使用者故事、設計決策與驗證紀錄。')
   if (doc === 'roles') document.getElementById('h-title').textContent = t('Roles and permissions', '角色與權限')
   const tabs = `<nav class="doc-tabs" style="display:flex;gap:8px;margin:0 0 18px"><a class="btn${doc === 'prd' ? '' : ' o'}" href="/project.html">PRD</a><a class="btn${doc === 'spec' ? '' : ' o'}" href="/project.html?doc=spec">SPEC</a><a class="btn${doc === 'roles' ? '' : ' o'}" href="/project.html?doc=roles">${t('Roles', '角色權限')}</a></nav>`
-  if (doc === 'roles') { app.innerHTML = `<article class="prose">${tabs}${rolesTable(t)}</article>`; return }
+  if (doc === 'roles') { app.innerHTML = `<article class="prose" style="padding-top:34px">${tabs}${rolesTable(t)}</article>`; return }
   const toc = [...md.matchAll(/^## (.+)$/gm)].map((m, i) => `<a href="#s${i}">${esc(m[1])}</a>`).join('')
   let i = -1
   const body = renderMd(md).replace(/<h3>/g, () => `<h3 id="s${++i}">`)

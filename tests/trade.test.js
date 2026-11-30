@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { monthStats, monthsWithSales, platformStats, checkoutTotals, earned, STEPS, actionsFor, available, stockState, stalled, salesSummary, matchesOrder, ordersToCsv, financialSummary, cartAdd, cartLines, cartTotal, cartCount, cartLoad, cartSave, progress, STATUS, FLOW, DAY } from '../src/trade.js'
+import { monthStats, monthsWithSales, platformStats, checkoutTotals, earned, STEPS, actionsFor, whoFor, available, stockState, stalled, salesSummary, matchesOrder, ordersToCsv, financialSummary, cartAdd, cartLines, cartTotal, cartCount, cartLoad, cartSave, progress, STATUS, FLOW, DAY } from '../src/trade.js'
 
 const o = (over = {}) => ({ id: 'aaaa1111', order_no: 1001, buyer_id: 'B', seller_id: 'S', buyer_name: 'Bea', buyer_email: 'b@x.tw', buyer_contact: 'LINE bea', seller_name: 'Sam', seller_email: 's@x.tw', status: 'waiting_payment', total: 500, created_at: '2026-11-01T10:00:00Z', status_at: '2026-11-01T10:00:00Z', ...over })
 const tos = (order, uid) => actionsFor(order, uid).map((a) => a.to)
@@ -257,4 +257,18 @@ test('financial summary in the transaction CSV: realised vs in progress, cancell
   const csv = ordersToCsv(orders, [], 'admin')
   assert.match(csv, /FINANCIAL SUMMARY/); assert.match(csv, /TOTAL excluding cancelled,3,700,80,12,792/)
   assert.ok(!ordersToCsv([], [], 'admin').includes('FINANCIAL SUMMARY'))
+})
+
+test('an administrator buying sees only buyer buttons in My orders', () => {
+  const who = { uid: 'boss', admin: true, superAdmin: true, storeId: 'store' }
+  const order = { buyer_id: 'boss', seller_id: 'store', status: 'payment_submitted' }
+  assert.deepEqual(actionsFor(order, whoFor(who, 'buyer')), [])
+  assert.ok(actionsFor(order, whoFor(who, 'admin')).some((a) => a.to === 'payment_confirmed'))
+})
+
+test('the seller screen never offers to confirm a payment', () => {
+  const who = { uid: 'boss', admin: true, superAdmin: true, storeId: 'store' }
+  const order = { buyer_id: 'someone', seller_id: 'store', status: 'payment_confirmed' }
+  assert.deepEqual(actionsFor(order, whoFor(who, 'seller')).map((a) => a.to), ['ready_to_ship', 'cancelled'])
+  assert.ok(!actionsFor({ ...order, status: 'payment_submitted' }, whoFor(who, 'seller')).some((a) => a.to === 'payment_confirmed'))
 })

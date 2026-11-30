@@ -52,6 +52,14 @@ export function actionsFor(order, who) {
   return out.filter((a, i) => out.findIndex((b) => b.to === a.to) === i)
 }
 
+/** Each screen only offers its own role's buttons: "My orders" is for buying and "Selling" for selling,
+ *  even when the person looking is also an administrator. Payments are handled in the back office. */
+export function whoFor(who = {}, side) {
+  if (side === 'buyer') return { uid: who.uid }
+  if (side === 'seller') return { uid: who.uid, superAdmin: who.superAdmin, storeId: who.storeId }
+  return who
+}
+
 /** 0-based progress through the five steps (for the stepper). A cancelled order has none. */
 export const progress = (status) => FLOW.indexOf(status)
 
