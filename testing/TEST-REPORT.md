@@ -26,15 +26,34 @@ I did not type any password. Test data: one order (#1001, ref CLASS11-TEST). **I
 | 5 | Bug · Minor | Quantity 2.7 accepted by the cart box. | **Fixed and deployed** (`cartAdd` + tests) |
 | 6 | Missing Requirement · Major | E-mail verification now off (consequence of #1). | Open: set up SMTP (Resend/Brevo), re-enable, raise the limit |
 | 7 | Missing Requirement · Major | No notifications (e-mail) for new order / payment / shipment. | Open (needs the SMTP of #6) |
-| 8 | Usability · Major | "How to pay" still shows the default text: no real bank or LINE Pay details. | Open: write them in Transactions → Marketplace settings |
-| 9 | Suggestion · Minor | Password rule is only 6 characters. | Open: Supabase Auth → Password strength |
+| 8 | Usability · Major | "How to pay" showed only the default text. | **Fixed in production** 30 Nov: class-demo instructions saved in Marketplace settings (no real money, no bank details) |
+| 9 | Suggestion · Minor | Password rule was only 6 characters. | **Partly fixed** 30 Nov: new passwords need 8 characters in the browser; the Supabase server setting was not changed |
 | 10 | Suggestion · Minor | Double submit is blocked only in the browser (no server idempotency key). Not reproduced. | Open |
 | 11 | Test mistake | T11 failed because my test listing was already approved. | Test fixed |
 
 Regression: after v8 the whole permission battery was run again (28/28) and `npm test` (59/59). The production purchase was done **before** the front-end fixes were deployed; after deploying, cards, the member password-reset screen and the signed-out redirects were checked as a visitor, but the purchase itself was not repeated.
 
-## Peer testing (the class's main task) — still to do
-Assignment from slide 18 for 賴柏德 (F15381071): **buyer** on 馬吉勝 and 吳佳頤; **seller** on 沈鉑天 and 陳靖淳. Blank worksheet with those names: `C2C_Peer_System_Testing_Worksheet_PEER-TESTS_Leopoldo.docx`. Needs each classmate's URL and test accounts created with passwords the student types.
+## Follow-up, 30 November
+Run on the live site with the super admin account (one account playing buyer, administrator and demo-store seller, so it does not show separation between people).
+
+| Check | Result |
+|---|---|
+| Order #1006 (NT$ 124): placed → "I have paid" (ref DEMO-1006) → payment confirmed in the back office → ready to ship → shipped → received | **Pass**, ends as Completed |
+| New payment instructions shown on the unpaid order | Pass |
+| Transactions CSV download with financial summary | Pass |
+
+| # | Type / severity | What | State |
+|---|---|---|---|
+| 12 | Bug · Major | An administrator saw "Confirm payment received" on their own order in **My orders**. | **Fixed and deployed**: each screen shows only its role's buttons (2 new automated tests; not re-checked by hand in production with an order waiting for confirmation) |
+| 13 | Bug · Minor | New listing started with price 0, and 0 was accepted by the form. | **Fixed and deployed** in the form. Database rule written (`supabase/v9.sql`), **not yet applied** |
+| 14 | Missing Requirement · Minor | No page explaining the roles. | **Added**: `/project.html?doc=roles` |
+
+Still open from #12: the database still lets an administrator confirm the payment of an order they placed themselves (from the back office).
+
+`npm test`: 65/65.
+
+## Peer testing (the class's main task)
+Done only in part (some cases could not be run). The filled worksheet and its screenshots are kept out of this public repository because they concern classmates' sites.
 
 ## Evidence
 `testing/evidence/` · `S01` cut descriptions (fail) · `S02` order #1001 Completed · `S03` database check · `permissions-test-output.txt` · worksheet `testing/C2C_Peer_System_Testing_Worksheet_SELF-TEST_Leopoldo.docx`.
