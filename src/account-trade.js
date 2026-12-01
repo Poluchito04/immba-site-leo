@@ -2,7 +2,7 @@
 import { esc } from './util.js'
 import { t } from './i18n.js'
 import { toast, skeletonList } from './ui.js'
-import { available, money, salesSummary, monthStats, monthsWithSales, ordersToCsv, STATUS, stockState } from './trade.js'
+import { SELLER_OPEN, available, money, salesSummary, monthStats, monthsWithSales, ordersToCsv, STATUS, stockState } from './trade.js'
 import { orderCard, bindOrderActions, loadItems } from './trade-ui.js'
 
 const CATS = [['books', 'Books', '書籍'], ['notes', 'Notes', '筆記'], ['electronics', 'Electronics', '電子產品'], ['other', 'Other', '其他']]
@@ -17,7 +17,7 @@ const run = (supabase) => async (id, to, ref) => (await supabase.rpc('advance_or
 
 /** number of orders that need the seller's attention (shown as a badge on the Sales tab) */
 export async function sellerTodo(supabase, ctx) {
-  const { count } = await supabase.from('orders').select('id', { count: 'exact', head: true }).in('seller_id', sellerIds(ctx)).in('status', ['payment_confirmed', 'ready_to_ship'])
+  const { count } = await supabase.from('orders').select('id', { count: 'exact', head: true }).in('seller_id', sellerIds(ctx)).in('status', SELLER_OPEN)
   return count || 0
 }
 /** orders waiting for the buyer's attention: unpaid ones, or shipped ones to confirm */
@@ -73,7 +73,7 @@ export async function loadSales(pane, ctx) {
   const max = Math.max(1, ...s.months.map((m) => m.revenue))
   const kpi = (v, l, warn) => `<div class="kpi ${warn && v ? 'warn' : ''}"><b>${v}</b><span>${l}</span></div>`
   const sections = {
-    todo: [t('To process', '待處理'), (o) => ['payment_confirmed', 'ready_to_ship'].includes(o.status)],
+    todo: [t('To process', '待處理'), (o) => SELLER_OPEN.includes(o.status)],
     pay: [t('Pending payments', '待付款'), (o) => ['waiting_payment', 'payment_submitted'].includes(o.status)],
     ship: [t('Pending shipments', '待出貨'), (o) => ['payment_confirmed', 'ready_to_ship'].includes(o.status)],
     transit: [t('Shipped', '已出貨'), (o) => o.status === 'shipped'],

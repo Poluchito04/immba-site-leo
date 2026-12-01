@@ -63,6 +63,9 @@ export function whoFor(who = {}, side) {
 /** 0-based progress through the five steps (for the stepper). A cancelled order has none. */
 export const progress = (status) => FLOW.indexOf(status)
 
+/** Orders the seller should know about: from the moment one is placed ("Order created → seller notified") until it leaves. */
+export const SELLER_OPEN = ['waiting_payment', 'payment_submitted', 'payment_confirmed', 'ready_to_ship']
+
 /** Monitoring: an order that has sat in one state too long is "abnormal or incomplete" (admin view). */
 export const STALL_DAYS = { waiting_payment: 3, payment_submitted: 1, payment_confirmed: 3, ready_to_ship: 4, shipped: 7 }
 export function stalled(order, now = Date.now()) {
