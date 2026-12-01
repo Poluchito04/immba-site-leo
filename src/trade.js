@@ -35,8 +35,8 @@ export const stockState = (l) => { const a = available(l); return a === 0 ? 'out
 export function actionsFor(order, who) {
   const w = typeof who === 'string' ? { uid: who } : who || {}
   if (!w.uid) return []
-  const seller = order.seller_id === w.uid || (Boolean(w.superAdmin) && Boolean(w.storeId) && order.seller_id === w.storeId)
-  const buyer = order.buyer_id === w.uid, admin = Boolean(w.admin)
+  const seller = w.as !== 'buyer' && (order.seller_id === w.uid || (Boolean(w.superAdmin) && Boolean(w.storeId) && order.seller_id === w.storeId))
+  const buyer = w.as !== 'seller' && order.buyer_id === w.uid, admin = Boolean(w.admin)
   const s = order.status, out = []
   if (buyer && s === 'waiting_payment') out.push({ to: 'payment_submitted', en: 'I have paid', zh: '我已付款', primary: true, ask: 'ref' })
   if (admin && s === 'payment_submitted') {
@@ -55,8 +55,8 @@ export function actionsFor(order, who) {
 /** Each screen only offers its own role's buttons: "My orders" is for buying and "Selling" for selling,
  *  even when the person looking is also an administrator. Payments are handled in the back office. */
 export function whoFor(who = {}, side) {
-  if (side === 'buyer') return { uid: who.uid }
-  if (side === 'seller') return { uid: who.uid, superAdmin: who.superAdmin, storeId: who.storeId }
+  if (side === 'buyer') return { uid: who.uid, as: 'buyer' }
+  if (side === 'seller') return { uid: who.uid, superAdmin: who.superAdmin, storeId: who.storeId, as: 'seller' }
   return who
 }
 

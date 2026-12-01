@@ -48,6 +48,8 @@ Run on the live site with the super admin account (one account playing buyer, ad
 | 13 | Bug · Minor | New listing started with price 0, and 0 was accepted by the form. | **Fixed and deployed** in the form. Database rule (`supabase/v9.sql`) **applied in production** 30 Nov (SQL editor: success) |
 | 14 | Missing Requirement · Minor | No page explaining the roles. | **Added**: `/project.html?doc=roles` |
 
+Later the same day (1 December in Taiwan): the Sales badge and **To process** now include orders from the moment they are placed (class 10: "Order created → seller notified"), and the seller screen no longer offers the buyer's buttons when one account is both (2 more automated tests; `npm test` 67/67).
+
 Still open from #12: the database still lets an administrator confirm the payment of an order they placed themselves (from the back office).
 
 `npm test`: 65/65.

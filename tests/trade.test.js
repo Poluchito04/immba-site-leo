@@ -277,3 +277,11 @@ test('the seller is notified from the moment an order is placed until it ships',
   for (const s of ['waiting_payment', 'payment_submitted', 'payment_confirmed', 'ready_to_ship']) assert.ok(SELLER_OPEN.includes(s), s)
   for (const s of ['shipped', 'completed', 'cancelled']) assert.ok(!SELLER_OPEN.includes(s), s)
 })
+
+test('buying from your own store: the seller screen has no buyer buttons', () => {
+  const who = { uid: 'boss', admin: true, superAdmin: true, storeId: 'store' }
+  const order = { buyer_id: 'boss', seller_id: 'store', status: 'waiting_payment' }
+  assert.deepEqual(actionsFor(order, whoFor(who, 'seller')).map((a) => a.to), ['cancelled'])
+  assert.deepEqual(actionsFor(order, whoFor(who, 'buyer')).map((a) => a.to), ['payment_submitted', 'cancelled'])
+  assert.deepEqual(actionsFor({ ...order, status: 'ready_to_ship' }, whoFor(who, 'buyer')), [])
+})
